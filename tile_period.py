@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Estimate horizontal and vertical repeat period (pixels) by autocorrelation.
-Usage: python3 -I tile_period.py [--threshold T] IMAGE
+Usage: python3 -I tile_period.py [--threshold T] [--offset-aware] IMAGE
+--offset-aware (off by default) adds a line, "vertical (offset-aware)": the row
+period of brick-like textures whose rows are shifted sideways, ignoring horizontal
+offsets. It runs only when a horizontal period was found.
 Pure Python + Pillow. Exit 0 ok, 2 bad input."""
 import sys
 import argparse
