@@ -60,6 +60,8 @@ different questions. It runs only when a horizontal period was found.
 - Fine, smooth or low-contrast textures give weak peaks; the 0.5 threshold is untuned. A low-contrast crop
   (asphalt) lost its period under Gaussian noise of sigma 10 (one texture, cause not isolated).
 - No sub-pixel periods, no rotated lattices; alpha is composited on grey.
+- A 1024 px photograph (not a tile) gave `vertical: period 4 px, peak strength 0.57` in a cold trial, a false
+  period just over the 0.5 threshold: treat peaks under about 0.7 as weak, and look at the image.
 - Real photos: 12 untiled textures, 11 gave no period (expected, they are not repeats), 1 fine woven cloth
   gave 11 to 12 px (plausible thread pitch, checked by eye only). Made repeats of four real crops (200 px
   patch tiled to 1024): exact copies, brightness jitter of 8 and noise sigma 10 gave the right period on
